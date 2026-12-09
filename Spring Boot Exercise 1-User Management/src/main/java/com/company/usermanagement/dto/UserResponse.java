@@ -1,10 +1,13 @@
 package com.company.usermanagement.dto;
 
+import com.company.usermanagement.model.Status;
+
 public record UserResponse(
-        Integer id,
+        String id,
         String firstName,
         String lastName,
         String email,
-        String mobileNumber
+        String mobileNumber,
+        Status status
 ) {
 }
