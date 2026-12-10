@@ -21,13 +21,13 @@ public class EmployeeController {
     @GetMapping
     public ResponseEntity<List<EmployeeResponse>> getAll() { return ResponseEntity.ok(service.getAllEmployees()); }
     @GetMapping("/{id}")
-    public ResponseEntity<EmployeeResponse> getById(@PathVariable Integer id) { return ResponseEntity.ok(service.getEmployeeById(id)); }
+    public ResponseEntity<EmployeeResponse> getById(@PathVariable String id) { return ResponseEntity.ok(service.getEmployeeById(id)); }
     @PutMapping("/{id}")
-    public ResponseEntity<EmployeeResponse> update(@PathVariable Integer id, @Valid @RequestBody EmployeeRequest request) {
+    public ResponseEntity<EmployeeResponse> update(@PathVariable String id, @Valid @RequestBody EmployeeRequest request) {
         return ResponseEntity.ok(service.updateEmployee(id, request));
     }
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Integer id) { service.deleteEmployee(id); return ResponseEntity.noContent().build(); }
+    public ResponseEntity<Void> delete(@PathVariable String id) { service.deleteEmployee(id); return ResponseEntity.noContent().build(); }
     @GetMapping("/department/{department}")
     public ResponseEntity<List<EmployeeResponse>> byDepartment(@PathVariable String department) { return ResponseEntity.ok(service.getByDepartment(department)); }
     @GetMapping("/type/{type}")

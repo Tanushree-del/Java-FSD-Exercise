@@ -3,8 +3,14 @@ package com.company.employeemanagement.model;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection = "employees")
 public class Employee {
-    private Integer employeeId;
+
+    @Id
+    private String employeeId;
     private String firstName;
     private String lastName;
     private String email;
@@ -23,7 +29,7 @@ public class Employee {
 
     public Employee() {}
 
-    public Employee(Integer employeeId, String firstName, String lastName, String email,
+    public Employee(String employeeId, String firstName, String lastName, String email,
                     String mobileNumber, LocalDate dateOfBirth, String gender,
                     String department, String designation, Double salary,
                     LocalDate joiningDate, String employmentType, Integer experience,
@@ -46,8 +52,8 @@ public class Employee {
         this.address = address;
     }
 
-    public Integer getEmployeeId() { return employeeId; }
-    public void setEmployeeId(Integer employeeId) { this.employeeId = employeeId; }
+    public String getEmployeeId() { return employeeId; }
+    public void setEmployeeId(String employeeId) { this.employeeId = employeeId; }
     public String getFirstName() { return firstName; }
     public void setFirstName(String firstName) { this.firstName = firstName; }
     public String getLastName() { return lastName; }
