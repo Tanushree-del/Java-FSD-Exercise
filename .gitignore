@@ -31,3 +31,13 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Node / React ###
+node_modules/
+dist/
+.env
+.env.*
+
+### Archives ###
+*.zip
+
