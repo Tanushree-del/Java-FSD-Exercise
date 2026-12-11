@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 > nul
 if not exist out mkdir out
-dir /s /B src\*.java > sources.txt
+powershell -NoProfile -Command "Get-ChildItem -Path src -Recurse -Filter *.java | ForEach-Object { '\"' + ($_.FullName -replace '\\', '/') + '\"' }" > sources.txt
 javac --release 17 -encoding UTF-8 -d out @sources.txt
 del sources.txt
 if %errorlevel% neq 0 exit /b %errorlevel%
