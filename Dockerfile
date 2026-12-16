@@ -15,12 +15,14 @@ WORKDIR /app
 
 # 1) Copy only pom.xml and download dependencies.
 #    This layer is cached, so later builds skip the download when only code changes.
-COPY pom.xml .
+COPY 5-SpringBoot-Approval-Workflow-Jwt/pom.xml .
+
 RUN mvn -B -q dependency:go-offline
 
 # 2) Copy the source code and build. Tests are skipped here:
 #    run them on your machine before you push (they may need a local MongoDB).
-COPY src ./src
+COPY 5-SpringBoot-Approval-Workflow-Jwt/src ./src
+
 RUN mvn -B -q -DskipTests package \
  && cp "$(ls target/*.jar | grep -v -- '-plain.jar' | head -n 1)" /app/app.jar
 
