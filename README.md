@@ -6,9 +6,9 @@ A full-stack Approval Workflow application built with **Spring Boot (JWT + HttpO
 
 ## Live Deployments
 
-* **Frontend UI:** `https://approval-workflow-frontend.onrender.com`
-* **Backend REST API:** `https://approval-workflow-jwt-vh5b.onrender.com`
-* **Swagger UI (API Docs):** `https://approval-workflow-jwt-vh5b.onrender.com/swagger-ui.html`
+* **Frontend UI:** https://approval-workflow-frontend.onrender.com
+* **Backend REST API:** https://approval-workflow-jwt-vh5b.onrender.com
+* **Swagger UI (API Docs):** https://approval-workflow-jwt-vh5b.onrender.com/swagger-ui.html
 
 > **Note:** Both services run on Render's Free tier. If inactive for 15 minutes, the first request may take ~50 seconds while the server wakes up.
 
